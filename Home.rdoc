@@ -14,6 +14,70 @@
         return new VideoPlayerFragment();
     }
  }
+ public class VideoPlayerFragment extends BaseImageFragment<ENDownloadView> {
+
+    private FragmentVideoBinding binding;
+    private String playerKey;
+
+
+    @Override
+    protected ImageView getSmallCoverImageView() {//返回小封面图
+        return binding.videoPlayer.getSmallCoverImageView();
+    }
+
+    @Override
+    protected ImageView getPhotoView() {//返回大封面图，必须在小封面图下边
+        return binding.videoPlayer.getCoverImageView();
+    }
+
+    @Override
+    protected ENDownloadView getLoadingView() {//返回loadingView
+        return (ENDownloadView) binding.videoPlayer.getLoadingView();
+    }
+
+    @Override
+    protected void hideLoading(ENDownloadView pbLoading) {//隐藏loading需要特殊处理的重写这个
+        super.hideLoading(pbLoading);
+        pbLoading.release();
+        binding.videoPlayer.getStartButton().setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    protected void showLoading(ENDownloadView pbLoading) {//显示loading需要特殊处理的重写这个
+        super.showLoading(pbLoading);
+        pbLoading.start();
+        binding.videoPlayer.getStartButton().setVisibility(View.GONE);
+    }
+
+    @Override
+    protected void onTouchClose(float scale) {//下拉关闭回调
+        super.onTouchClose(scale);
+        binding.videoPlayer.findViewById(R.id.surface_container).setVisibility(View.GONE);
+        binding.videoPlayer.goneAllWidget();
+    }
+
+    @Override
+    protected void onTouchScale(float scale) {//下拉时回调
+        super.onTouchScale(scale);
+        binding.videoPlayer.goneAllWidget();
+        if (scale == 0){
+            binding.videoPlayer.showAllWidget();
+        }
+    }
+
+    @Override
+    protected void loadCoverFinish() {//处理完打开动画后回调这个
+        super.loadCoverFinish();
+        binding.videoPlayer.playUrl(openImageBean.getVideoUrl());
+        binding.videoPlayer.startPlayLogic();
+    }
+
+    @Override
+    public View getExitImageView() {//退出页面时需要保证封面图可见
+        binding.videoPlayer.getThumbImageViewLayout().setVisibility(View.VISIBLE);
+        return super.getExitImageView();
+    }
+ }
 
 3，如果有需要定制图片页面请实现ImageFragmentCreate 并继承BaseImageFragment否则动画效果可能不够完善
  OpenImageConfig.getInstance().setImageFragmentCreate(new ImageFragmentImpl());
