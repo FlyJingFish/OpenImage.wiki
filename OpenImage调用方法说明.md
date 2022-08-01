@@ -165,8 +165,8 @@
         isAutoScrollScanPosition = autoScrollScanPosition;
         return this;
     }
-# 其他设置
-## OpenImageConfig
+# OpenImageConfig设置
+
     OpenImageConfig.getInstance().setReadMode();//是否打开大图阅读模式
 
     OpenImageConfig.getInstance().setReadModeRule();//大图识别比例
