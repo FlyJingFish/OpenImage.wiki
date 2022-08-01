@@ -66,7 +66,7 @@
     }
 
     @Override
-    protected void loadCoverFinish() {//处理完打开动画后回调这个
+    protected void loadCoverFinish(boolean isLoadImageSuccess) {//处理完打开动画后回调这个
         super.loadCoverFinish();
         binding.videoPlayer.playUrl(openImageBean.getVideoUrl());
         binding.videoPlayer.startPlayLogic();
