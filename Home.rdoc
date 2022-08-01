@@ -104,7 +104,7 @@
      */
     MediaType getType();
  }
-5，打开图片时
+5，打开图片时(详细说明点击右侧导航栏看更多)
          OpenImage.with(RecyclerViewActivity.this).setClickRecyclerView(binding.rv.rv,new SourceImageViewIdGet() {
                             @Override
                             public int getImageViewId(OpenImageUrl data, int position) {
