@@ -85,7 +85,7 @@
 4，你的数据实体类需要实现OpenImageUrl接口
  public interface OpenImageUrl extends Serializable {
     /**
-     * @return 返回应该浏览的大图获取视频的大图封面
+     * @return 返回应该浏览的大图或者视频的大图封面
      */
     String getImageUrl();
 
@@ -95,7 +95,7 @@
     String getVideoUrl();
 
     /**
-     * @return 返回点击的列表展示的图片链接或者视频的小图封面
+     * @return 返回点击的列表展示的图片链接或者视频的小图封面（没有小图和getImageUrl传一个值）
      */
     String getCoverImageUrl();
 
