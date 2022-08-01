@@ -1,33 +1,46 @@
-图片视频浏览器    
-属于你的图片浏览器，完美的过渡动画，同样支持视频，我写出来一个视频使用Demo，本库本身不带这个功能，
-您可以自定义加载图片的内核，例如Glide，Picasso....我写了这两种Demo供大家参考，本库侵入性低
+ 
 
- 第一步. 根目录build.gradle 
-
- allprojects {
-    repositories {
-        maven { url 'https://jitpack.io' }
-    }
- }
-
-第二步. 需要引用的build.gradle
-
- dependencies {
-     implementation 'com.github.FlyJingFish:OpenImage:Tag'
- }
-
-使用说明：
+= 使用说明：
 
 1，您需要实现BigImageHelper接口并设置它，它是加载大图的关键
  OpenImageConfig.getInstance().setBigImageHelper(new BigImageHelperImpl());
 
 2，如果有需要打开视频请实现VideoFragmentCreate 并继承BaseImageFragment否则动画效果可能不够完善
  OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl());
+例如：
+ public class VideoFragmentCreateImpl implements VideoFragmentCreate {
+    @Override
+    public BaseFragment createVideoFragment() {
+        return new VideoPlayerFragment();
+    }
+ }
 
-3，如果有需要定制请实现ImageFragmentCreate 并继承BaseImageFragment否则动画效果可能不够完善
- OpenImageConfig.getInstance().setImageFragmentCreate(new ImageFragment());
+3，如果有需要定制图片页面请实现ImageFragmentCreate 并继承BaseImageFragment否则动画效果可能不够完善
+ OpenImageConfig.getInstance().setImageFragmentCreate(new ImageFragmentImpl());
 
-4，打开图片时
+4，继承基础Bean类
+ public interface OpenImageUrl extends Serializable {
+    /**
+     * @return 返回应该浏览的大图获取视频的大图封面
+     */
+    String getImageUrl();
+
+    /**
+     * @return 返回要播放的视频链接
+     */
+    String getVideoUrl();
+
+    /**
+     * @return 返回点击的列表展示的图片链接或者视频的小图封面
+     */
+    String getCoverImageUrl();
+
+    /**
+     * @return 返回是视频还是图片
+     */
+    MediaType getType();
+ }
+5，打开图片时
          OpenImage.with(RecyclerViewActivity.this).setClickRecyclerView(binding.rv.rv,new SourceImageViewIdGet() {
                             @Override
                             public int getImageViewId(OpenImageUrl data, int position) {
@@ -56,7 +69,7 @@
                         .setOpenImageStyle(R.style.DefaultPhotosTheme)
                         .setClickPosition(position).show();
 
-5，自定义样式
+6，自定义样式
     //页面背景可以是图片或颜色
     <attr format="reference|color" name="openImage.background"/>
     //页面切换方向
