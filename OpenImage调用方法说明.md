@@ -1,3 +1,4 @@
+# OpenImage调用说明    
     /**
      * @param openImageUrls 图片数据组
      * @return
@@ -164,3 +165,12 @@
         isAutoScrollScanPosition = autoScrollScanPosition;
         return this;
     }
+# 其他设置
+## OpenImageConfig
+    OpenImageConfig.getInstance().setReadMode();//是否打开大图阅读模式
+
+    OpenImageConfig.getInstance().setReadModeRule();//大图识别比例
+
+    OpenImageConfig.getInstance().setDisEnableTouchClose();//是否关闭拖动关闭功能
+
+    OpenImageConfig.getInstance().setTouchCloseScale();//拖动关闭百分比
