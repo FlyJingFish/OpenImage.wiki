@@ -18,7 +18,7 @@
 
     private FragmentVideoBinding binding;
     private String playerKey;
-
+    private boolean isLoadImageFinish;
 
     @Override
     protected ImageView getSmallCoverImageView() {//返回小封面图
@@ -66,10 +66,22 @@
     }
 
     @Override
-    protected void loadCoverFinish(boolean isLoadImageSuccess) {//处理完打开动画后回调这个
-        super.loadCoverFinish();
-        binding.videoPlayer.playUrl(openImageBean.getVideoUrl());
-        binding.videoPlayer.startPlayLogic();
+    protected void loadImageFinish(boolean isLoadImageSuccess) {
+        isLoadImageFinish = true;
+        play();
+    }
+
+    private void play(){
+        if (isTransitionEnd && isLoadImageFinish){//这里可以不等封面图加载完就播放，这个是为了更好的效果
+            binding.videoPlayer.playUrl(openImageBean.getVideoUrl());
+            binding.videoPlayer.startPlayLogic();
+        }
+    }
+
+    @Override
+    protected void onTransitionEnd() {
+        super.onTransitionEnd();
+        play();
     }
 
     @Override
