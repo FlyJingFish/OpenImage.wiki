@@ -50,6 +50,14 @@
     }
 
     @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        binding.videoPlayer.findViewById(R.id.back).setOnClickListener(v -> close());
+        playerKey = binding.videoPlayer.getVideoKey();
+        binding.videoPlayer.goneAllWidget();
+
+    }
+    @Override
     protected void onTouchClose(float scale) {//下拉关闭回调
         super.onTouchClose(scale);
         binding.videoPlayer.findViewById(R.id.surface_container).setVisibility(View.GONE);
@@ -84,6 +92,28 @@
         play();
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        GSYVideoType.setShowType(GSYVideoType.SCREEN_TYPE_DEFAULT);
+        if (playerKey != null) {
+            GSYVideoController.resumeByKey(playerKey);
+        }
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        if (playerKey != null) {
+            GSYVideoController.pauseByKey(playerKey);
+        }
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        GSYVideoController.cancelByPageKey(requireActivity().toString());
+    }
     @Override
     public View getExitImageView() {//退出页面时需要保证封面图可见
         binding.videoPlayer.getThumbImageViewLayout().setVisibility(View.VISIBLE);
