@@ -19,6 +19,7 @@
     private FragmentVideoBinding binding;
     private String playerKey;
     private boolean isLoadImageFinish;
+    protected boolean isPlayed;
 
     @Override
     protected ImageView getSmallCoverImageView() {//返回小封面图
@@ -55,7 +56,7 @@
         binding.videoPlayer.findViewById(R.id.back).setOnClickListener(v -> close());
         playerKey = binding.videoPlayer.getVideoKey();
         binding.videoPlayer.goneAllWidget();
-
+        isPlayed = false;
     }
     @Override
     protected void onTouchClose(float scale) {//下拉关闭回调
@@ -80,10 +81,28 @@
     }
 
     private void play(){
-        if (isTransitionEnd && isLoadImageFinish){//这里可以不等封面图加载完就播放，这个是为了更好的效果
-            binding.videoPlayer.playUrl(openImageBean.getVideoUrl());
-            binding.videoPlayer.startPlayLogic();
+        if (isTransitionEnd && isLoadImageFinish && !isPlayed){//这里可以不等封面图加载完就播放，这个是为了更好的效果
+            if (getLifecycle().getCurrentState() == Lifecycle.State.RESUMED){
+                toPlay4Resume();
+            }else {
+                getLifecycle().addObserver(new LifecycleEventObserver() {
+                    @Override
+                    public void onStateChanged(@NonNull LifecycleOwner source, @NonNull Lifecycle.Event event) {
+                        if (event == Lifecycle.Event.ON_RESUME){
+                            toPlay4Resume();
+                            source.getLifecycle().removeObserver(this);
+                        }
+                    }
+                });
+            }
+
+            isPlayed = true;
         }
+    }
+
+    protected void toPlay4Resume(){
+        binding.videoPlayer.playUrl(openImageBean.getVideoUrl());
+        binding.videoPlayer.startPlayLogic();
     }
 
     @Override
@@ -95,7 +114,6 @@
     @Override
     public void onResume() {
         super.onResume();
-        GSYVideoType.setShowType(GSYVideoType.SCREEN_TYPE_DEFAULT);
         if (playerKey != null) {
             GSYVideoController.resumeByKey(playerKey);
         }
@@ -112,8 +130,11 @@
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        GSYVideoController.cancelByPageKey(requireActivity().toString());
+        if (playerKey != null) {
+            GSYVideoController.cancelByKeyAndDeleteKey(playerKey);
+        }
     }
+
     @Override
     public View getExitImageView() {//退出页面时需要保证封面图可见
         binding.videoPlayer.getThumbImageViewLayout().setVisibility(View.VISIBLE);
