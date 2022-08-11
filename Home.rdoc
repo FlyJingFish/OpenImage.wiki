@@ -128,7 +128,7 @@
                         .setItemLoadHelper(new ItemLoadHelper() {
                             @Override
                             public void loadImage(Context context, OpenImageUrl openImageUrl, String imageUrl, ImageView imageView, int overrideWidth, int overrideHeight, OnLoadCoverImageListener onLoadCoverImageListener) {
-
+                                //在这加载图片的设置要和您点击大图的页面上的一模一样，就是多加一个成功失败的回调（主要针对ImageDiskMode是RESULT的设置）
                                 MyImageLoader.getInstance().load(imageView, imageUrl,overrideWidth,overrideHeight, R.mipmap.img_load_placeholder, R.mipmap.img_load_placeholder, new MyImageLoader.OnImageLoadListener() {
                                     @Override
                                     public void onSuccess() {
@@ -145,6 +145,8 @@
                         .setOpenImageStyle(R.style.DefaultPhotosTheme)
                         .setClickPosition(position).show();
 
+
+ //在这加载图片的设置要和您点击大图的页面上的一模一样，就是多加一个成功失败的回调
  public interface ItemLoadHelper {
     /**
      * 
