@@ -261,8 +261,9 @@
     </attr>
     <!--页面状态栏字体颜色-->
     <attr name="openImage.statusBar.fontStyle" format="enum">
-        <enum name="light" value="0" />
-        <enum name="dark" value="1" />
+        <enum name="light" value="1" />
+        <enum name="dark" value="2" />
+        <enum name="full_screen" value="3" />
     </attr>
     <!--卡片之间的距离-->
     <attr name="openImage.viewPager.pageMargin" format="dimension" />
