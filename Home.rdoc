@@ -212,7 +212,7 @@
     void loadImage(Context context, OpenImageUrl openImageUrl, String imageUrl, ImageView imageView, int overrideWidth, int overrideHeight, OnLoadCoverImageListener onLoadCoverImageListener);
  }
 
-6，自定义样式
+= 自定义页面样式
     <!--页面背景可以是图片或颜色-->
     <attr name="openImage.background" format="reference|color" />
     <!--页面切换方向-->
