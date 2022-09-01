@@ -1,0 +1,37 @@
+= 属性一览
+
+ <attr name="openScaleType" format="enum">
+    <enum name="fitXY" value="1" />
+    <enum name="fitStart" value="2" />
+    <enum name="fitCenter" value="3" />
+    <enum name="fitEnd" value="4" />
+    <enum name="center" value="5" />
+    <enum name="centerCrop" value="6" />
+    <enum name="centerInside" value="7" />
+    <!-- 以上的显示模式也可以直接设置ImageView的scaleType -->
+    <enum name="startCrop" value="8" />
+    <enum name="endCrop" value="9" />
+    <enum name="autoStartCenterCrop" value="10" />
+    <enum name="autoEndCenterCrop" value="11" />
+ </attr>
+ <attr name="openImage_left_top_radius" format="dimension" />
+ <attr name="openImage_left_bottom_radius" format="dimension" />
+ <attr name="openImage_right_top_radius" format="dimension" />
+ <attr name="openImage_right_bottom_radius" format="dimension" />
+ <!-- 设置此属性可直接设置完4个角 -->
+ <attr name="openImage_radius" format="dimension" />
+ <!-- 图像高宽比是View高宽比的倍数 -->
+ <attr name="autoCrop_height_width_ratio" format="float" />
+ <!-- 显示为圆形还是方形 -->
+ <attr name="openImage_shape" format="enum">
+    <enum name="rectangle" value="0" />
+    <enum name="oval" value="1" />
+ </attr>
+
+= 特别说明：
+
+ 1，startCrop和endCrop类似于centerCrop，只不过它裁剪的是位置是开始和结尾，含义类似于fitStart和fitEnd
+
+ 2，autoStartCenterCrop(autoEndCenterCrop) 顾名思义就是自动在startCrop和centerCrop(endCrop和centerCrop)之间自动切换，设置此属性必须设置autoCrop_height_width_ratio属性
+
+ 3，autoCrop_height_width_ratio属性意思就是图像高宽比是View高宽比的几倍时自动切换为startCrop和centerCrop，否则显示为centerCrop
