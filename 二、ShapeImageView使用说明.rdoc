@@ -1,3 +1,7 @@
+=== PS：这块功能已经抽离到单独项目中，如果您只想单独用这个功能，可直接看这里
+
+https://github.com/FlyJingFish/ShapeImageView
+
 = 属性一览
 
  <attr name="openScaleType" format="enum">
