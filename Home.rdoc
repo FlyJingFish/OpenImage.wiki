@@ -213,6 +213,25 @@
  }
 
 = 自定义页面样式
+
+== 使用实例
+
+     <style name="MyAppPhotosTheme" >
+        <item name="openImage.indicator.type">image</item>
+        <item name="openImage.indicator.textFormat">@string/pos_text</item>
+        <item name="openImage.viewPager.orientation">horizontal</item>
+        <item name="openImage.indicator.textColor">@color/purple_500</item>
+        <item name="openImage.indicator.textSize">16sp</item>
+        <item name="openImage.indicator.gravity">center_horizontal|bottom</item>
+        <item name="openImage.indicator.marginBottom">14dp</item>
+        <item name="openImage.indicator.image.interval">4dp</item>
+        <item name="openImage.viewPager.pageMargin">10dp</item>
+        <item name="openImage.statusBar.fontStyle">dark</item>
+        <item name="openImage.indicator.imageRes">@drawable/indicator_image</item>
+    </style>
+
+== 属性一览
+
     <!--页面背景可以是图片或颜色-->
     <attr name="openImage.background" format="reference|color" />
     <!--页面切换方向-->
