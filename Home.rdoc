@@ -214,9 +214,9 @@
 
 = 自定义页面样式
 
-== 使用实例
+== 使用示例
 
-     <style name="MyAppPhotosTheme" >
+    <style name="MyAppPhotosTheme" >
         <item name="openImage.indicator.type">image</item>
         <item name="openImage.indicator.textFormat">@string/pos_text</item>
         <item name="openImage.viewPager.orientation">horizontal</item>
