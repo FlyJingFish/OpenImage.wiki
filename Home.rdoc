@@ -8,12 +8,17 @@
 2，如果有需要打开视频请实现VideoFragmentCreate 并继承BaseImageFragment否则动画效果可能不够完善
  OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl());
 例如：
+
+(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/VideoFragmentCreateImpl.java)
+
+(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/VideoPlayerFragment.java)
  public class VideoFragmentCreateImpl implements VideoFragmentCreate {
     @Override
     public BaseFragment createVideoFragment() {
         return new VideoPlayerFragment();
     }
  }
+ 
  public class VideoPlayerFragment extends BaseImageFragment<ENDownloadView> {
 
     private FragmentVideoBinding binding;
