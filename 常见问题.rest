@@ -38,4 +38,12 @@
    
    答：本项目用的 GSYVideoPlayer 版本是 8.3.3 如果您项目中的版本低于这个版本可以升级至这个版本或者引用OpenImageLib自定义版本号
 
+**9、我的项目中有多种查看大图的UI，该怎么办？**
+   
+   答：您可多次实现ImageFragmentCreate接口和BaseImageFragment页面,并且在调用显示的地方调用OpenImage中的setImageFragmentCreate设置即可
+
+**10、我的项目中有多种查看视频的UI，该怎么办？**
+   
+   答：您可多次实现VideoFragmentCreate接口和BaseImageFragment页面,并且在调用显示的地方调用OpenImage中的setVideoFragmentCreate设置即可
+
 
