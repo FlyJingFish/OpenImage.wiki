@@ -9,9 +9,9 @@
  OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl());
 例如：
 
-(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/VideoFragmentCreateImpl.java)
+(链接 https://github.com/FlyJingFish/OpenImage/blob/master/OpenImageFullLib/src/main/java/com/flyjingfish/openimagefulllib/VideoFragmentCreateImpl.java)
 
-(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/VideoPlayerFragment.java)
+(链接 https://github.com/FlyJingFish/OpenImage/blob/master/OpenImageFullLib/src/main/java/com/flyjingfish/openimagefulllib/VideoPlayerFragment.java)
  public class VideoFragmentCreateImpl implements VideoFragmentCreate {
     @Override
     public BaseFragment createVideoFragment() {
