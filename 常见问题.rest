@@ -40,10 +40,13 @@
 
 **9、我的项目中有多种查看大图的UI，该怎么办？**
    
-   答：您可多次实现ImageFragmentCreate接口和BaseImageFragment页面,并且在调用显示的地方调用OpenImage中的setImageFragmentCreate设置即可
+   A，优先使用OpenImage中的addMoreView去添加您的UI
+
+   B，您可多次实现ImageFragmentCreate接口和BaseImageFragment页面,并且在调用显示的地方调用OpenImage中的setImageFragmentCreate设置即可
 
 **10、我的项目中有多种查看视频的UI，该怎么办？**
    
-   答：您可多次实现VideoFragmentCreate接口和BaseImageFragment页面,并且在调用显示的地方调用OpenImage中的setVideoFragmentCreate设置即可
+   A，优先使用OpenImage中的addMoreView去添加您的UI
 
+   B，您可多次实现VideoFragmentCreate接口和BaseImageFragment页面,并且在调用显示的地方调用OpenImage中的setVideoFragmentCreate设置即可
 
