@@ -177,7 +177,7 @@ OpenImage.with(this).setImageFragmentCreate(new ImageFragmentCreateImpl());
 
 (链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsFragment.java)
 
- 使用方式2，的好处在于可以传如你想要的数据，在Fragment中写你的逻辑代码，相当于大图页面是你定制的
+ 使用方式2的好处在于可以传入你想要的数据，在Fragment中写你的逻辑代码，相当于大图页面是你定制的，可以看apk的朋友圈功能，就是用的这个功能
 
 = 自定义页面样式
 
