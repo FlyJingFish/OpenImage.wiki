@@ -2,155 +2,105 @@
 
 = 使用说明：
 
-1，您需要实现BigImageHelper接口并设置它，它是加载大图的关键（建议放在Application中设置）
- OpenImageConfig.getInstance().setBigImageHelper(new BigImageHelperImpl());
+=== 一、定制加载大图核心类
 
-2，如果有需要打开视频请实现VideoFragmentCreate 并继承BaseImageFragment否则动画效果可能不够完善
- OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl());
-例如：
+1，您需要实现BigImageHelper接口并设置它，它是加载大图的关键（建议放在Application中设置）
+ 
+ public class BigImageHelperImpl implements BigImageHelper {
+    @Override
+    public void loadImage(Context context, String imageUrl, OnLoadBigImageListener onLoadBigImageListener) {
+        RequestOptions requestOptions = new RequestOptions()
+                    .diskCacheStrategy(DiskCacheStrategy.ALL)
+                    .override(Target.SIZE_ORIGINAL, Target.SIZE_ORIGINAL)
+                    .format(DecodeFormat.PREFER_RGB_565);
+        Glide.with(context)
+                    .load(imageUrl).apply(requestOptions).addListener(new RequestListener<Drawable>() {
+                @Override
+                public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
+                    onLoadBigImageListener.onLoadImageFailed();
+                    return false;
+                }
+
+                @Override
+                public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
+                    onLoadBigImageListener.onLoadImageSuccess(resource);
+                    return false;
+                }
+            }).into(new CustomTarget<Drawable>() {
+                @Override
+                public void onResourceReady(@NonNull Drawable resource, @Nullable Transition<? super Drawable> transition) {
+
+                }
+
+                @Override
+                public void onLoadCleared(@Nullable Drawable placeholder) {
+
+                }
+            });
+
+    }
+
+    @Override
+    public void loadImage(Context context, String imageUrl, ImageView imageView) {
+         RequestOptions requestOptions = new RequestOptions()
+                    .diskCacheStrategy(DiskCacheStrategy.ALL)
+                    .override(Target.SIZE_ORIGINAL, Target.SIZE_ORIGINAL)
+                    .format(DecodeFormat.PREFER_RGB_565);
+            Glide.with(context)
+                    .load(imageUrl).apply(requestOptions).into(imageView);
+
+    }
+
+ }
+2、在Application中设置setBigImageHelper
+ public class MyApplication extends Application {
+     @Override
+     public void onCreate() {
+         super.onCreate();
+         //初始化大图加载器
+         OpenImageConfig.getInstance().setBigImageHelper(new BigImageHelperImpl());
+     }
+ }
+=== 二，如果有需要自定义打开视频请实现VideoFragmentCreate 并继承BaseImageFragment或VideoPlayerFragment（在OpenImageFullLib包下）否则动画效果可能不够完善
+ 
+1、第一步做好相关页面
+
+例1：
 
 (链接 https://github.com/FlyJingFish/OpenImage/blob/master/OpenImageFullLib/src/main/java/com/flyjingfish/openimagefulllib/VideoFragmentCreateImpl.java)
 
-(链接 https://github.com/FlyJingFish/OpenImage/blob/master/OpenImageFullLib/src/main/java/com/flyjingfish/openimagefulllib/VideoPlayerFragment.java)
- public class VideoFragmentCreateImpl implements VideoFragmentCreate {
-    @Override
-    public BaseFragment createVideoFragment() {
-        return new VideoPlayerFragment();
-    }
- }
- 
- public class VideoPlayerFragment extends BaseImageFragment<ENDownloadView> {
+(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsVideoFragmentCreateImpl.java)
 
-    private FragmentVideoBinding binding;
-    private String playerKey;
-    private boolean isLoadImageFinish;
-    protected boolean isPlayed;
+例2:
 
-    @Override
-    protected ImageView getSmallCoverImageView() {//返回小封面图
-        return binding.videoPlayer.getSmallCoverImageView();
-    }
+(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsVideoFragmentCreateImpl.java)
 
-    @Override
-    protected ImageView getPhotoView() {//返回大封面图，必须在小封面图下边
-        return binding.videoPlayer.getCoverImageView();
-    }
+(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsPlayerFragment.java)
 
-    @Override
-    protected ENDownloadView getLoadingView() {//返回loadingView
-        return (ENDownloadView) binding.videoPlayer.getLoadingView();
-    }
+2、通过OpenImageConfig设置可实现全局使用
 
-    @Override
-    protected void hideLoading(ENDownloadView pbLoading) {//隐藏loading需要特殊处理的重写这个
-        super.hideLoading(pbLoading);
-        pbLoading.release();
-        binding.videoPlayer.getStartButton().setVisibility(View.VISIBLE);
-    }
+ OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl());
 
-    @Override
-    protected void showLoading(ENDownloadView pbLoading) {//显示loading需要特殊处理的重写这个
-        super.showLoading(pbLoading);
-        pbLoading.start();
-        binding.videoPlayer.getStartButton().setVisibility(View.GONE);
-    }
+3、如果需要单独设置区别于全局公共页面的话，可以在OpenImage调用显示时设置
 
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
-        binding.videoPlayer.findViewById(R.id.back).setOnClickListener(v -> close());
-        playerKey = binding.videoPlayer.getVideoKey();
-        binding.videoPlayer.goneAllWidget();
-        isPlayed = false;
-    }
-    @Override
-    protected void onTouchClose(float scale) {//下拉关闭回调
-        super.onTouchClose(scale);
-        binding.videoPlayer.findViewById(R.id.surface_container).setVisibility(View.GONE);
-        binding.videoPlayer.goneAllWidget();
-    }
+ OpenImage.with(this).setVideoFragmentCreate(new VideoFragmentCreateImpl())
 
-    @Override
-    protected void onTouchScale(float scale) {//下拉时回调
-        super.onTouchScale(scale);
-        binding.videoPlayer.goneAllWidget();
-        if (scale == 0){
-            binding.videoPlayer.showAllWidget();
-        }
-    }
+=== 三、如果有需要定制图片页面请实现ImageFragmentCreate 并继承BaseImageFragment否则动画效果可能不够完善
 
-    @Override
-    protected void loadImageFinish(boolean isLoadImageSuccess) {
-        isLoadImageFinish = true;
-        play();
-    }
+1、做好相关页面，例如：
 
-    private void play(){
-        if (isTransitionEnd && isLoadImageFinish && !isPlayed){//这里可以不等封面图加载完就播放，这个是为了更好的效果
-            if (getLifecycle().getCurrentState() == Lifecycle.State.RESUMED){
-                toPlay4Resume();
-            }else {
-                getLifecycle().addObserver(new LifecycleEventObserver() {
-                    @Override
-                    public void onStateChanged(@NonNull LifecycleOwner source, @NonNull Lifecycle.Event event) {
-                        if (event == Lifecycle.Event.ON_RESUME){
-                            toPlay4Resume();
-                            source.getLifecycle().removeObserver(this);
-                        }
-                    }
-                });
-            }
+(链接 https://github.com/FlyJingFish/OpenImage/blob/master/OpenImageLib/src/main/java/com/flyjingfish/openimagelib/ImageFragment.java)
 
-            isPlayed = true;
-        }
-    }
+(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsPlayerFragment.java)
 
-    protected void toPlay4Resume(){
-        binding.videoPlayer.playUrl(openImageBean.getVideoUrl());
-        binding.videoPlayer.startPlayLogic();
-    }
-
-    @Override
-    protected void onTransitionEnd() {
-        super.onTransitionEnd();
-        play();
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        if (playerKey != null) {
-            GSYVideoController.resumeByKey(playerKey);
-        }
-    }
-
-    @Override
-    public void onPause() {
-        super.onPause();
-        if (playerKey != null) {
-            GSYVideoController.pauseByKey(playerKey);
-        }
-    }
-
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        if (playerKey != null) {
-            GSYVideoController.cancelByKeyAndDeleteKey(playerKey);
-        }
-    }
-
-    @Override
-    public View getExitImageView() {//退出页面时需要保证封面图可见
-        binding.videoPlayer.getThumbImageViewLayout().setVisibility(View.VISIBLE);
-        return super.getExitImageView();
-    }
- }
-
-3，如果有需要定制图片页面请实现ImageFragmentCreate 并继承BaseImageFragment否则动画效果可能不够完善
+2，通过OpenImageConfig设置可实现全局使用
  OpenImageConfig.getInstance().setImageFragmentCreate(new ImageFragmentImpl());
 
-4，你的数据实体类需要实现OpenImageUrl接口
+3、如果需要单独设置区别于全局公共页面的话，可以在OpenImage调用显示时设置
+ 
+OpenImage.with(this).setImageFragmentCreate(new ImageFragmentCreateImpl());
+
+=== 四，你的数据实体类需要实现OpenImageUrl接口
  public interface OpenImageUrl extends Serializable {
     /**
      * @return 返回应该浏览的大图或者视频的大图封面
@@ -172,7 +122,7 @@
      */
     MediaType getType();
  }
-5，打开图片时(详细说明点击右侧导航栏看更多)
+=== 五，打开图片时(详细说明点击右侧导航栏看更多)
   OpenImage.with(RecyclerViewActivity.this).setClickRecyclerView(binding.rv.rv,new SourceImageViewIdGet() {
        @Override
        public int getImageViewId(OpenImageUrl data, int position) {
@@ -216,6 +166,18 @@
      */
     void loadImage(Context context, OpenImageUrl openImageUrl, String imageUrl, ImageView imageView, int overrideWidth, int overrideHeight, OnLoadCoverImageListener onLoadCoverImageListener);
  }
+
+=== 六、如需在页面上定制更多页面元素可以通过两种方式
+
+1、调用 OpenImage 的 addMoreView ，此方法可多次调用，添加很多个View
+
+2、调用 OpenImage 的 setUpperLayerFragmentCreate 设置一个fragment，fragment 需要继承 BaseInnerFragment。例如：
+
+(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendLayerFragmentCreateImpl.java)
+
+(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsFragment.java)
+
+ 使用方式2，的好处在于可以传如你想要的数据，在Fragment中写你的逻辑代码，相当于大图页面是你定制的
 
 = 自定义页面样式
 
