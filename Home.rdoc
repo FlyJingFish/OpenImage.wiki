@@ -100,7 +100,39 @@
  
 OpenImage.with(this).setImageFragmentCreate(new ImageFragmentCreateImpl());
 
-=== 四，你的数据实体类需要实现OpenImageUrl接口
+=== 四、如需在页面上定制更多页面元素可以通过两种方式
+
+1、调用 OpenImage 的 addMoreView ，此方法可多次调用，添加很多个View
+
+2、调用 OpenImage 的 setUpperLayerFragmentCreate 设置一个fragment，fragment 需要继承 BaseInnerFragment。例如：
+
+(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendLayerFragmentCreateImpl.java)
+
+(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsFragment.java)
+
+==== 使用方式2的好处在于可以传入你想要的数据，在Fragment中写你的逻辑代码，相当于大图页面是你定制的，可以看apk的朋友圈功能，就是用的这个功能
+
+=== 五、如果以上方式setUpperLayerFragmentCreate还不能满足您的定制需求，可以继承ViewPagerActivity页面，你可以这样做
+
+ 例如：
+
+ public class MyBigImageActivity extends ViewPagerActivity {
+
+    @Override
+    protected void initRootView() {
+        contentView = LayoutInflater.from(this).inflate(R.layout.my_activity_viewpager,null,false);
+        vBg = contentView.findViewById(R.id.v_bg);
+        flTouchView = contentView.findViewById(R.id.fl_touch_view);
+        viewPager = contentView.findViewById(R.id.viewPager);
+        rootView = contentView.findViewById(R.id.touchCloseLayout);
+    }
+ }
+
+然后在你调用显示的地方，设置它
+
+ OpenImage.with(context).setOpenImageActivityCls(MyBigImageActivity.class)
+
+=== 六，你的数据实体类需要实现OpenImageUrl接口
  public interface OpenImageUrl extends Serializable {
     /**
      * @return 返回应该浏览的大图或者视频的大图封面
@@ -122,7 +154,7 @@ OpenImage.with(this).setImageFragmentCreate(new ImageFragmentCreateImpl());
      */
     MediaType getType();
  }
-=== 五，打开图片时(详细说明点击右侧导航栏看更多)
+=== 七，打开图片时(详细说明点击右侧导航栏看更多)
   //在点击时调用（以下以RecyclerView为例介绍）
   OpenImage.with(activity)
         //点击ImageView所在的RecyclerView（也支持设置setClickViewPager2，setClickViewPager，setClickGridView，setClickListView，setClickImageView）
@@ -183,17 +215,7 @@ OpenImage.with(this).setImageFragmentCreate(new ImageFragmentCreateImpl());
     void loadImage(Context context, OpenImageUrl openImageUrl, String imageUrl, ImageView imageView, int overrideWidth, int overrideHeight, OnLoadCoverImageListener onLoadCoverImageListener);
  }
 
-=== 六、如需在页面上定制更多页面元素可以通过两种方式
 
-1、调用 OpenImage 的 addMoreView ，此方法可多次调用，添加很多个View
-
-2、调用 OpenImage 的 setUpperLayerFragmentCreate 设置一个fragment，fragment 需要继承 BaseInnerFragment。例如：
-
-(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendLayerFragmentCreateImpl.java)
-
-(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsFragment.java)
-
-==== 使用方式2的好处在于可以传入你想要的数据，在Fragment中写你的逻辑代码，相当于大图页面是你定制的，可以看apk的朋友圈功能，就是用的这个功能
 
 = 自定义页面样式
 
