@@ -5,7 +5,8 @@
 === 一、定制加载大图核心类
 
 1，您需要实现BigImageHelper接口并设置它，它是加载大图的关键（建议放在Application中设置）
- 注意：如果您是本地图片请使用OpenImageGlideLib
+
+注意：如果您是本地图片请使用OpenImageGlideLib
 
  public class BigImageHelperImpl implements BigImageHelper {
     @Override
