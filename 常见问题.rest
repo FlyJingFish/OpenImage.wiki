@@ -52,5 +52,5 @@
 
 **11、使用OpenImageLib自定义大图引擎，出现内存溢出或者出现 “trying to draw too large(330750000bytes) bitmap” 报错信息，该怎么办？**
 
-   答：请引用OpenImageGlideLib库，此库针对此此问题作出了优化，如果您使用的是Glide之外的图片引擎，可参考这个库的代码
+   答：请引用OpenImageGlideLib库，此库针对此问题作出了优化，如果您使用的是Glide之外的图片引擎，可参考这个库的代码
 
