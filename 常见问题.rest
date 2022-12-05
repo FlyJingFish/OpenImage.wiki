@@ -50,7 +50,11 @@
 
    B，您可多次实现VideoFragmentCreate接口和BaseImageFragment页面,并且在调用显示的地方调用OpenImage中的setVideoFragmentCreate设置即可
 
-**11、使用OpenImageLib自定义大图引擎，出现 内存溢出 或者大图加载不出来 或者 出现 “trying to draw too large(330750000bytes) bitmap” 报错信息，该怎么办？**
+**11、上边的9、10提到的方式还不能满足你的需求，该怎么办？**
+
+   可看这个wiki文档 https://github.com/FlyJingFish/OpenImage/wiki
+
+**12、使用OpenImageLib自定义大图引擎，出现 内存溢出 或者大图加载不出来 或者 出现 “trying to draw too large(330750000bytes) bitmap” 报错信息，该怎么办？**
 
    答：请引用OpenImageGlideLib库，此库针对此问题作出了优化，如果您使用的是Glide之外的图片引擎，可参考这个库的代码
 
