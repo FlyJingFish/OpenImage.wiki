@@ -114,8 +114,39 @@ OpenImage.with(this).setImageFragmentCreate(new ImageFragmentCreateImpl());
 
 === 五、如果以上方式setUpperLayerFragmentCreate还不能满足您的定制需求，可以继承ViewPagerActivity页面，你可以这样做
 
- 例如：
+例如：
 
+ 布局：
+ <?xml version="1.0" encoding="utf-8"?>
+ <com.flyjingfish.openimagelib.widget.TouchCloseLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <!--这个是就是拖动时改变透明度的背景你可以换成其他View，例如ImageView-->
+    <View
+        android:id="@+id/v_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/black"
+        />
+    <FrameLayout
+        android:id="@+id/fl_touch_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!--这块就是你可以创作的地方，你可以写一些其他布局例如RelativeLayout来包裹ViewPager2-->
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewPager"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"/>
+
+    </FrameLayout>
+
+ </com.flyjingfish.openimagelib.widget.TouchCloseLayout>
+
+ 你的Activity：
+ 
  public class MyBigImageActivity extends ViewPagerActivity {
 
     @Override
