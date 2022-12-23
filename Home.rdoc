@@ -6,7 +6,7 @@
 
 1，您需要实现BigImageHelper接口并设置它，它是加载大图的关键（建议放在Application中设置）
 
-注意：如果您是本地图片请使用OpenImageGlideLib或OpenImageFullLib
+注意：这个地方只是示例，如果你的项目存在超大图，请注意需要自行处理（否则可能内存溢出或崩溃）。不想自己搞的，可直接用 OpenImageGlideLib 或 OpenImageFullLib
 
  public class BigImageHelperImpl implements BigImageHelper {
     @Override
