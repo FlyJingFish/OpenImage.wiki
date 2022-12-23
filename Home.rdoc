@@ -98,7 +98,7 @@
 
 3、如果需要单独设置区别于全局公共页面的话，可以在OpenImage调用显示时设置
  
-OpenImage.with(this).setImageFragmentCreate(new ImageFragmentCreateImpl());
+ OpenImage.with(this).setImageFragmentCreate(new ImageFragmentCreateImpl());
 
 === 四、如需在页面上定制更多页面元素可以通过两种方式
 
