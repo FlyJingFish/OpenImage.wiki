@@ -153,13 +153,33 @@
  
  public class MyBigImageActivity extends ViewPagerActivity {
 
+    private MyActivityViewpagerBinding rootBinding;
+
     @Override
-    protected void initRootView() {
-        contentView = LayoutInflater.from(this).inflate(R.layout.my_activity_viewpager,null,false);
-        vBg = contentView.findViewById(R.id.v_bg);
-        flTouchView = contentView.findViewById(R.id.fl_touch_view);
-        viewPager = contentView.findViewById(R.id.viewPager);
-        rootView = contentView.findViewById(R.id.touchCloseLayout);
+    public View getContentView() {
+        rootBinding = MyActivityViewpagerBinding.inflate(getLayoutInflater());
+        return rootBinding.getRoot();
+    }
+
+    @Override
+    public View getBgView() {
+        return rootBinding.vBg;
+    }
+
+
+    @Override
+    public FrameLayout getViewPager2Container() {
+        return rootBinding.flTouchView;
+    }
+
+    @Override
+    public ViewPager2 getViewPager2() {
+        return rootBinding.viewPager;
+    }
+
+    @Override
+    public TouchCloseLayout getTouchCloseLayout() {
+        return rootBinding.getRoot();
     }
  }
 
