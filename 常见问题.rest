@@ -12,7 +12,7 @@
 
 **2、setItemLoadHelper一定要设置吗？**
 
-   答：当然不是，这个只有在调用setImageDiskMode设置为ImageDiskMode.RESULT或ImageDiskMode.NONE才需要设置
+   答：这项已被废弃，不用设置
 
 **3、调用setClickImageView有时候返回时没有返回效果**
 
