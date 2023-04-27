@@ -116,7 +116,7 @@
 
 ==== 使用方式2的好处在于可以传入你想要的数据，在Fragment中写你的逻辑代码，相当于大图页面是你定制的，可以看apk的朋友圈功能，就是用的这个功能
 
-==== 在这介绍下BaseInnerFragment，它里边内置了一些方法，您很可能用到，目前有
+==== 在这介绍下BaseInnerFragment，它里边内置了一些方法，您很可能用到，目前有（以下方法请在 onViewCreated 中调用，不要在onCreateView中使用）
 
  addOnItemLongClickListener removeOnItemLongClickListener 添加移除 长按Item监听
  addOnItemClickListener removeOnItemClickListener 添加移除 点击Item监听
