@@ -124,7 +124,7 @@
  上边的监听都会返给你正在显示的数据和position
 
 
-=== 五、如果以上方式setUpperLayerFragmentCreate还不能满足您的定制需求，可以继承ViewPagerActivity页面，你可以这样做
+=== 五、如果以上方式setUpperLayerFragmentCreate还不能满足您的定制需求，可以继承 OpenImageActivity 页面，你可以这样做
 
 例如：
 
