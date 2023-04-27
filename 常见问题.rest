@@ -26,15 +26,15 @@
    
    答：调用setShowSrcImageView传入false，就可以获得这个效果了
 
-**6、引用OpenImageGlideLib之后和您项目中的Glide版本冲突**
+**6、引用 OpenImageGlideLib 之后和您项目中的Glide版本冲突**
    
    答：本项目用的 Glide 版本是 4.12.0 如果您项目中的版本低于这个版本可以升级至这个版本及其以上或者引用OpenImageLib自定义版本号
 
-**7、引用OpenImageVideoLib之后和您项目中的Glide版本冲突**
+**7、引用 OpenImageFullLib 之后和您项目中的Glide版本冲突**
    
    答：本项目用的 Glide 版本是 4.12.0 如果您项目中的版本低于这个版本可以升级至这个版本及其以上或者引用OpenImageLib自定义版本号
 
-**8、引用OpenImageVideoLib之后和您项目中的GSYVideoPlayer版本冲突**
+**8、引用 OpenImageFullLib 之后和您项目中的GSYVideoPlayer版本冲突**
    
    答：本项目用的 GSYVideoPlayer 版本是 8.3.3 如果您项目中的版本低于这个版本可以升级至这个版本及其以上或者引用OpenImageLib自定义版本号
 
