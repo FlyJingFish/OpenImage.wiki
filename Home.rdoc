@@ -165,7 +165,7 @@ https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_
 
 你的Activity：
  
- public class MyBigImageActivity extends ViewPagerActivity {
+ public class MyBigImageActivity extends OpenImageActivity {
 
     private MyActivityViewpagerBinding rootBinding;
 
