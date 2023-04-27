@@ -128,7 +128,7 @@
 
 例如：
 
- 布局：
+布局：
  <?xml version="1.0" encoding="utf-8"?>
  <com.flyjingfish.openimagelib.widget.TouchCloseLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -157,7 +157,13 @@
 
  </com.flyjingfish.openimagelib.widget.TouchCloseLayout>
 
- 你的Activity：
+===== 其实布局有很多种组合方式，可以看下以下两个例子：
+
+https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_activity_viewpager.xml
+
+https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_activity_viewpager2.xml
+
+你的Activity：
  
  public class MyBigImageActivity extends ViewPagerActivity {
 
@@ -194,6 +200,10 @@
 然后在你调用显示的地方，设置它
 
  OpenImage.with(context).setOpenImageActivityCls(MyBigImageActivity.class)
+
+另外还可以传入数据
+
+ OpenImage.with(context).setOpenImageActivityCls(MyBigImageActivity.class, bundleKey, bundle) 
 
 === 六，你的数据实体类需要实现OpenImageUrl接口
  public interface OpenImageUrl extends Serializable {
