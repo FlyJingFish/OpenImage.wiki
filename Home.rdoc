@@ -369,7 +369,7 @@ https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_
     </attr>
     <!--卡片之间的距离-->
     <attr name="openImage.viewPager.pageMargin" format="dimension" />
-    <!--触摸关闭方向-->
+    <!--触摸关闭方向，如果不设置默认和ViewPager2的方向相反-->
     <attr name="openImage.touchClose.orientation" format="enum">
         <enum name="horizontal" value="0" />
         <enum name="vertical" value="1" />
