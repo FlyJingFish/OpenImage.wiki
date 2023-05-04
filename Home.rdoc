@@ -157,11 +157,13 @@
 
  </com.flyjingfish.openimagelib.widget.TouchCloseLayout>
 
-===== 其实布局有很多种组合方式，可以看下以下两个例子：
+===== 其实布局有很多种组合方式，可以看下以下3个例子：
 
 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_activity_viewpager.xml
 
 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_activity_viewpager2.xml
+
+https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_activity_kuaishou.xml
 
 你的Activity：
  
@@ -196,6 +198,17 @@ https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_
         return rootBinding.getRoot();
     }
  }
+
+==== 在这介绍下OpenImageActivity，它里边内置了一些方法，您很可能用到，目前有
+
+ addOnItemLongClickListener removeOnItemLongClickListener 添加移除 长按Item监听
+ addOnItemClickListener removeOnItemClickListener 添加移除 点击Item监听
+ addOnSelectMediaListener removeOnSelectMediaListener 添加移除 切换图片监听 
+ 上边的监听都会返给你正在显示的数据和position
+
+更多在OpenImageActivity中使用示例：
+
+https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/KuaiShouActivity.java
 
 然后在你调用显示的地方，设置它
 
