@@ -1,13 +1,13 @@
  
 
-= 使用说明：
+# 使用说明：
 
-=== 一、定制加载大图核心类
+### 一、定制加载大图核心类
 
 1，您需要实现BigImageHelper接口并设置它，它是加载大图的关键（建议放在Application中设置）
 
 注意：这个地方只是示例，如果你的项目存在超大图，请注意需要自行处理（否则可能内存溢出或崩溃）。不想自己搞的，可直接用 OpenImageGlideLib 或 OpenImageFullLib
-
+```java
  public class BigImageHelperImpl implements BigImageHelper {
     @Override
     public void loadImage(Context context, String imageUrl, OnLoadBigImageListener onLoadBigImageListener) {
@@ -52,8 +52,10 @@
     }
 
  }
+```
 2、在Application中设置setBigImageHelper
- public class MyApplication extends Application {
+```java 
+public class MyApplication extends Application {
      @Override
      public void onCreate() {
          super.onCreate();
@@ -61,74 +63,80 @@
          OpenImageConfig.getInstance().setBigImageHelper(new BigImageHelperImpl());
      }
  }
-=== 二，如果有需要自定义打开视频请实现VideoFragmentCreate 并继承BaseImageFragment或VideoPlayerFragment（在OpenImageFullLib包下）否则动画效果可能不够完善
+```
+### 二，如果有需要自定义打开视频请实现VideoFragmentCreate 并继承BaseImageFragment或VideoPlayerFragment（在OpenImageFullLib包下）否则动画效果可能不够完善
  
 1、第一步做好相关页面
 
 例1：
 
-(链接 https://github.com/FlyJingFish/OpenImage/blob/master/OpenImageFullLib/src/main/java/com/flyjingfish/openimagefulllib/VideoFragmentCreateImpl.java)
+(链接 [VideoFragmentCreateImpl](https://github.com/FlyJingFish/OpenImage/blob/master/OpenImageFullLib/src/main/java/com/flyjingfish/openimagefulllib/VideoFragmentCreateImpl.java))
 
-(链接 https://github.com/FlyJingFish/OpenImage/blob/master/OpenImageFullLib/src/main/java/com/flyjingfish/openimagefulllib/VideoPlayerFragment.java)
+(链接 [VideoPlayerFragment](https://github.com/FlyJingFish/OpenImage/blob/master/OpenImageFullLib/src/main/java/com/flyjingfish/openimagefulllib/VideoPlayerFragment.java))
 
 例2:
 
-(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsVideoFragmentCreateImpl.java)
+(链接 [FriendsVideoFragmentCreateImpl](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsVideoFragmentCreateImpl.java))
 
-(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsPlayerFragment.java)
+(链接 [FriendsPlayerFragment](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsPlayerFragment.java))
 
 2、通过OpenImageConfig设置可实现全局使用
 
- OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl());
+ ```java
+OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl());
+```
 
 3、如果需要单独设置区别于全局公共页面的话，可以在OpenImage调用显示时设置
 
+ ```java
  OpenImage.with(this).setVideoFragmentCreate(new VideoFragmentCreateImpl())
-
-=== 三、如果有需要定制图片页面请实现ImageFragmentCreate 并继承BaseImageFragment否则动画效果可能不够完善
+```
+### 三、如果有需要定制图片页面请实现ImageFragmentCreate 并继承BaseImageFragment否则动画效果可能不够完善
 
 1、做好相关页面，例如：
 
-(链接 https://github.com/FlyJingFish/OpenImage/blob/master/OpenImageLib/src/main/java/com/flyjingfish/openimagelib/ImageFragment.java)
+(链接 [ImageFragment](https://github.com/FlyJingFish/OpenImage/blob/master/OpenImageLib/src/main/java/com/flyjingfish/openimagelib/ImageFragment.java))
 
-(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsPlayerFragment.java)
+(链接 [FriendsPlayerFragment](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsPlayerFragment.java))
 
 2，通过OpenImageConfig设置可实现全局使用
+ ```java
  OpenImageConfig.getInstance().setImageFragmentCreate(new ImageFragmentImpl());
-
+```
 3、如果需要单独设置区别于全局公共页面的话，可以在OpenImage调用显示时设置
- 
+  ```java
  OpenImage.with(this).setImageFragmentCreate(new ImageFragmentCreateImpl());
-
-=== 四、如需在页面上定制更多页面元素可以通过两种方式
+```
+### 四、如需在页面上定制更多页面元素可以通过两种方式
 
 1、调用 OpenImage 的 addMoreView ，此方法可多次调用，添加很多个View
 
 2、调用 OpenImage 的 setUpperLayerFragmentCreate 设置一个fragment，fragment 需要继承 BaseInnerFragment。例如：
 
-(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendLayerFragmentCreateImpl.java)
+(链接 [FriendLayerFragmentCreateImpl](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendLayerFragmentCreateImpl.java))
 
-(链接 https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsFragment.java)
+(链接 [FriendsFragment](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsFragment.java))
 
 然后打开大图时设置它即可
-
+ ```java
  OpenImage.with(this).setUpperLayerFragmentCreate(new FriendLayerFragmentCreateImpl(),bundle, false, false);
+```
+#### 使用方式2的好处在于可以传入你想要的数据，在Fragment中写你的逻辑代码，相当于大图页面是你定制的，可以看apk的朋友圈功能，就是用的这个功能
 
-==== 使用方式2的好处在于可以传入你想要的数据，在Fragment中写你的逻辑代码，相当于大图页面是你定制的，可以看apk的朋友圈功能，就是用的这个功能
-
-==== 在这介绍下BaseInnerFragment，它里边内置了一些方法，您很可能用到，目前有（以下方法请在 onViewCreated 中调用，不要在onCreateView中使用）
-
+#### 在这介绍下BaseInnerFragment，它里边内置了一些方法，您很可能用到，目前有（以下方法请在 onViewCreated 中调用，不要在onCreateView中使用）
+```java
  addOnItemLongClickListener removeOnItemLongClickListener 添加移除 长按Item监听
  addOnItemClickListener removeOnItemClickListener 添加移除 点击Item监听
  addOnSelectMediaListener removeOnSelectMediaListener 添加移除 切换图片监听 
  上边的监听都会返给你正在显示的数据和position
+```
 
-
-=== 五、如果以上方式setUpperLayerFragmentCreate还不能满足您的定制需求，可以继承 OpenImageActivity 页面，你可以这样做
+### 五、如果以上方式setUpperLayerFragmentCreate还不能满足您的定制需求，可以继承 OpenImageActivity 页面，你可以这样做
 
 例如：
 
 布局：
+ ```xml
  <?xml version="1.0" encoding="utf-8"?>
  <com.flyjingfish.openimagelib.widget.TouchCloseLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -156,17 +164,17 @@
     </FrameLayout>
 
  </com.flyjingfish.openimagelib.widget.TouchCloseLayout>
+```
+##### 其实布局有很多种组合方式，可以看下以下3个例子：
 
-===== 其实布局有很多种组合方式，可以看下以下3个例子：
+[my_activity_viewpager](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_activity_viewpager.xml)
 
-https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_activity_viewpager.xml
+[my_activity_viewpager2](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_activity_viewpager2.xml)
 
-https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_activity_viewpager2.xml
-
-https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_activity_kuaishou.xml
+[my_activity_kuaishou](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_activity_kuaishou.xml)
 
 你的Activity：
- 
+  ```java
  public class MyBigImageActivity extends OpenImageActivity {
 
     private MyActivityViewpagerBinding rootBinding;
@@ -198,27 +206,28 @@ https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/res/layout/my_
         return rootBinding.getRoot();
     }
  }
-
-==== 在这介绍下OpenImageActivity，它里边内置了一些方法，您很可能用到，目前有
-
+```
+#### 在这介绍下OpenImageActivity，它里边内置了一些方法，您很可能用到，目前有
+```java
  addOnItemLongClickListener removeOnItemLongClickListener 添加移除 长按Item监听
  addOnItemClickListener removeOnItemClickListener 添加移除 点击Item监听
  addOnSelectMediaListener removeOnSelectMediaListener 添加移除 切换图片监听 
  上边的监听都会返给你正在显示的数据和position
-
+```
 更多在OpenImageActivity中使用示例：
 
-https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/KuaiShouActivity.java
+[KuaiShouActivity](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/KuaiShouActivity.java)
 
 然后在你调用显示的地方，设置它
-
+ ```java
  OpenImage.with(context).setOpenImageActivityCls(MyBigImageActivity.class)
-
+```
 另外还可以传入数据
-
+ ```java
  OpenImage.with(context).setOpenImageActivityCls(MyBigImageActivity.class, bundleKey, bundle) 
-
-=== 六，你的数据实体类需要实现OpenImageUrl接口
+```
+### 六，你的数据实体类需要实现OpenImageUrl接口
+ ```java
  public interface OpenImageUrl extends Serializable {
     /**
      * @return 返回应该浏览的大图或者视频的大图封面
@@ -240,8 +249,10 @@ https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyji
      */
     MediaType getType();
  }
-=== 七，打开图片时(详细说明点击右侧导航栏看更多)
-  //在点击时调用，按需使用即可（以下以RecyclerView为例介绍）
+```
+### 七，打开图片时(详细说明点击右侧导航栏看更多)
+  在点击时调用，按需使用即可（以下以RecyclerView为例介绍）
+ ```java
   OpenImage.with(activity)
          //点击ImageView所在的RecyclerView（也支持设置setClickViewPager2，setClickViewPager，setClickGridView，setClickListView，setClickImageView）
          .setClickRecyclerView(recyclerView,new SourceImageViewIdGet() {
@@ -303,14 +314,14 @@ https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyji
         //开始展示大图
         .show();
 
+```
 
 
 
+# 自定义页面样式
 
-= 自定义页面样式
-
-== 使用示例
-
+## 使用示例
+```xml
     <style name="MyAppPhotosTheme" >
         <item name="openImage.indicator.type">image</item>
         <item name="openImage.indicator.textFormat">@string/pos_text</item>
@@ -324,9 +335,9 @@ https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyji
         <item name="openImage.statusBar.fontStyle">dark</item>
         <item name="openImage.indicator.imageRes">@drawable/indicator_image</item>
     </style>
-
-== 属性一览
-
+```
+## 属性一览
+```xml
     <!--页面背景可以是图片或颜色-->
     <attr name="openImage.background" format="reference|color" />
     <!--页面切换方向-->
@@ -388,3 +399,4 @@ https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyji
         <enum name="vertical" value="1" />
     </attr>
 
+```
