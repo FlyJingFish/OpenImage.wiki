@@ -226,7 +226,7 @@ OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl
  ```java
  OpenImage.with(context).setOpenImageActivityCls(MyBigImageActivity.class, bundleKey, bundle) 
 ```
-注意 setOpenImageActivityCls 还支持设置更新数据想看demo[KuaiShouDemoActivity](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/activity/KuaiShouDemoActivity.java)或[MsgRvAdapter](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/adapter/MsgRvAdapter.java)
+注意 setOpenImageActivityCls 还支持设置更新数据想看这两个 Demo [KuaiShouDemoActivity](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/activity/KuaiShouDemoActivity.java)或[MsgRvAdapter](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/adapter/MsgRvAdapter.java)
 ```java
 OpenImage.with(context).setOpenImageActivityCls(MessageVpActivity.class, (data, updateViewType) -> {
     if (updateViewType == UpdateViewType.FORWARD){
