@@ -226,6 +226,17 @@ OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl
  ```java
  OpenImage.with(context).setOpenImageActivityCls(MyBigImageActivity.class, bundleKey, bundle) 
 ```
+注意 setOpenImageActivityCls 还支持设置更新数据想看demo[KuaiShouDemoActivity](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/activity/KuaiShouDemoActivity.java)或[MsgRvAdapter](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/adapter/MsgRvAdapter.java)
+```java
+OpenImage.with(context).setOpenImageActivityCls(MessageVpActivity.class, (data, updateViewType) -> {
+    if (updateViewType == UpdateViewType.FORWARD){
+        messageBeans.addAll(0, (Collection<? extends MessageBean>) data);
+    }else if (updateViewType == UpdateViewType.BACKWARD){
+        messageBeans.addAll((Collection<? extends MessageBean>) data);
+    }
+    notifyDataSetChanged();
+})
+```
 ### 六，你的数据实体类需要实现OpenImageUrl接口
  ```java
  public interface OpenImageUrl extends Serializable {
