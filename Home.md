@@ -213,6 +213,8 @@ OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl
  addOnItemClickListener removeOnItemClickListener 添加移除 点击Item监听
  addOnSelectMediaListener removeOnSelectMediaListener 添加移除 切换图片监听 
  上边的监听都会返给你正在显示的数据和position
+
+ openImageAdapter 是相册 ViewPager2 的的适配器（如果你需要加载更多数据会用到这个）
 ```
 更多在OpenImageActivity中使用示例：
 
