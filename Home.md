@@ -230,13 +230,35 @@ OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl
 ```
 ### 注意 setOpenImageActivityCls 还支持设置更新数据更多详细内容请看这两个 Demo [KuaiShouDemoActivity](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/activity/KuaiShouDemoActivity.java)或[MsgRvAdapter](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/adapter/MsgRvAdapter.java)
 ```java
-OpenImage.with(context).setOpenImageActivityCls(MessageVpActivity.class, (data, updateViewType) -> {
-    if (updateViewType == UpdateViewType.FORWARD){
-        messageBeans.addAll(0, (Collection<? extends MessageBean>) data);
-    }else if (updateViewType == UpdateViewType.BACKWARD){
-        messageBeans.addAll((Collection<? extends MessageBean>) data);
+OpenImage.with(context).setOpenImageActivityCls(MessageVpActivity.class, new OnUpdateViewListener() {
+    @Override
+    public void onAdd(Collection<? extends OpenImageUrl> data, UpdateViewType updateViewType) {
+        if (updateViewType == UpdateViewType.FORWARD){
+            messageBeans.addAll(0, (Collection<? extends MessageBean>) data);
+        }else if (updateViewType == UpdateViewType.BACKWARD){
+            messageBeans.addAll((Collection<? extends MessageBean>) data);
+        }
+        notifyDataSetChanged();
     }
-    notifyDataSetChanged();
+
+    @Override
+    public void onRemove(OpenImageUrl openImageUrl) {
+        messageBeans.remove(openImageUrl);
+        notifyDataSetChanged();
+    }
+
+    @Override
+    public void onReplace(int position,OpenImageUrl oldData, OpenImageUrl newData) {
+        int index=0;
+        for (MessageBean bean : messageBeans) {
+            if (bean == oldData){
+                messageBeans.set(index, (MessageBean) newData);
+                notifyDataSetChanged();
+                return;
+            }
+            index++;
+        }
+    }
 })
 ```
 ### 六，你的数据实体类需要实现OpenImageUrl接口
