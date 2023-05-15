@@ -257,17 +257,17 @@ OpenImage.with(context).setOpenImageActivityCls(MessageVpActivity.class, new OnU
 
 ```java
 //向数据末尾增加新数据
-openImageAdapter.addData(datas);                           ---->  onAdd(data,UpdateViewType.BACKWARD)
+openImageAdapter.addData(datas);  ----------------------------->  onAdd(data,UpdateViewType.BACKWARD)
 //向数据末尾增加新数据（如果你不想更新前边页面，可以使用此方法，方便在回调中返回 UpdateViewType.NONE 以此作为标记）
-openImageAdapter.addData(datas,UpdateViewType.NONE);       ---->  onAdd(data,UpdateViewType.NONE)
+openImageAdapter.addData(datas,UpdateViewType.NONE);  --------->  onAdd(data,UpdateViewType.NONE)
 //向数据前边增加新数据
-openImageAdapter.addFrontData(datas);                      ---->  onAdd(data,UpdateViewType.FORWARD)
+openImageAdapter.addFrontData(datas);  ------------------------>  onAdd(data,UpdateViewType.FORWARD)
 //向数据前边增加新数据（如果你不想更新前边页面，可以使用此方法，方便在回调中返回 UpdateViewType.NONE 以此作为标记）
 openImageAdapter.addFrontData(datas,UpdateViewType.NONE);  ---->  onAdd(data,UpdateViewType.FORWARD,UpdateViewType.NONE)
 //删除数据
-openImageAdapter.removeData(1);                            ---->  onRemove(openImageUrl)
+openImageAdapter.removeData(1);  ------------------------------>  onRemove(openImageUrl)
 //替换或更新数据
-openImageAdapter.replaceData(1,openImageUrl);              ---->  onReplace(1,oldBean,newBean)
+openImageAdapter.replaceData(1,openImageUrl);  ---------------->  onReplace(1,oldBean,newBean)
 
 ```
 ### 六，你的数据实体类需要实现OpenImageUrl接口
