@@ -256,6 +256,7 @@ OpenImage.with(context).setOpenImageActivityCls(MessageVpActivity.class, new OnU
 上边回调对应的方法触发条件是需要你在继承自 OpenImageActivity 的 Activity 中，使用 openImageAdapter 具体对应关系如下：
 
 ```java
+
 //向数据末尾增加新数据
 openImageAdapter.addData(datas);  ----------------------------->  onAdd(data,UpdateViewType.BACKWARD)
 //向数据末尾增加新数据（如果你不想更新前边页面，可以使用此方法，方便在回调中返回 UpdateViewType.NONE 以此作为标记）
@@ -268,6 +269,8 @@ openImageAdapter.addFrontData(datas,UpdateViewType.NONE);  ---->  onAdd(data,Upd
 openImageAdapter.removeData(position);  ----------------------->  onRemove(openImageUrl)
 //替换或更新数据
 openImageAdapter.replaceData(position,openImageUrl);  --------->  onReplace(position,oldBean,newBean)
+//获取所有数据
+openImageAdapter.getData()
 
 ```
 ### 六，你的数据实体类需要实现OpenImageUrl接口
