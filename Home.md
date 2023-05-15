@@ -226,10 +226,11 @@ OpenImage.with(context).setOpenImageActivityCls(MessageVpActivity.class, new OnU
     public void onAdd(Collection<? extends OpenImageUrl> data, UpdateViewType updateViewType) {
         if (updateViewType == UpdateViewType.FORWARD){
             messageBeans.addAll(0, (Collection<? extends MessageBean>) data);
+            notifyDataSetChanged();
         }else if (updateViewType == UpdateViewType.BACKWARD){
             messageBeans.addAll((Collection<? extends MessageBean>) data);
+            notifyDataSetChanged();
         }
-        notifyDataSetChanged();
     }
 
     @Override
