@@ -42,15 +42,6 @@
 
     }
 
-    @Override
-    public void loadImage(Context context, String imageUrl, ImageView imageView) {
-         RequestOptions requestOptions = new RequestOptions()
-                    .diskCacheStrategy(DiskCacheStrategy.ALL);
-         Glide.with(context)
-                    .load(imageUrl).apply(requestOptions).into(imageView);
-
-    }
-
  }
 ```
 2、在Application中设置setBigImageHelper
