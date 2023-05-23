@@ -446,5 +446,16 @@ openImageAdapter.getData()
         <enum name="horizontal" value="0" />
         <enum name="vertical" value="1" />
     </attr>
-
+    <!--触摸时指示器是否隐藏-->
+    <attr name="openImage.indicator.touchingHide" format="boolean" />
+    <!--下载时是否显示 Toast 的总开关-->
+    <attr name="openImage.download.toast" format="boolean" />
+    <!--下载开始时 Toast 的文案，文案为空时不显示-->
+    <attr name="openImage.download.startToast" format="reference|string" />
+    <!--下载结束时 Toast 的文案，文案为空时不显示-->
+    <attr name="openImage.download.successToast" format="reference|string" />
+    <!--下载失败时 Toast 的文案，文案为空时不显示-->
+    <attr name="openImage.download.errorToast" format="reference|string" />
+    <!--请求读取外部存储权限失败时的文案，文案为空时不显示-->
+    <attr name="openImage.requestWriteExternalStoragePermissionsFail" format="reference|string" />
 ```
