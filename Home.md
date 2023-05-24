@@ -318,6 +318,8 @@ openImageAdapter.getData()
         //clickDataPosition 点击的数据所在位置 clickViewPosition 点击的视图所在位置（和上边方法二选一，详细使用方法可看wiki文档）
         //这个方法主要是针对的是像聊天页面那种图文混合的数据，可以看 "聊天页面" Demo
         .setClickPosition(clickDataPosition, clickViewPosition)
+        //设置显示下载按钮（可不设置，默认不显示）
+        .setShowDownload()
         //可不设置（定制页面样式，详细可看Wiki文档）
         .setOpenImageStyle(R.style.DefaultPhotosTheme)
         //设置显示在页面上层的fragment（可不设置）
@@ -357,8 +359,13 @@ openImageAdapter.getData()
             
             }
         })
-        //设置显示下载按钮（可不设置，默认不显示）
-        .setShowDownload()
+        //设置退出大图页面时的监听（可不设置）
+        .setOnExitListener(new OnExitListener() {
+            @Override
+            public void onExit() {
+            
+            }
+        })
         //设置切换大图时的效果（可不设置，本库中目前只有这一个，如需其他效果可参照ScaleInTransformer自行定义效果）
         .addPageTransformer(new ScaleInTransformer())
         //开始展示大图
