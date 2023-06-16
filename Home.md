@@ -378,6 +378,9 @@ openImageAdapter.getData()
 # 自定义页面样式
 
 ## 使用示例
+```java
+OpenImage.with(activity).setOpenImageStyle(R.style.DefaultPhotosTheme);
+```
 ```xml
     <style name="MyAppPhotosTheme" >
         <item name="openImage.indicator.type">image</item>
