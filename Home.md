@@ -88,7 +88,7 @@ OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl
 
 (链接 [ImageFragment](https://github.com/FlyJingFish/OpenImage/blob/master/OpenImageLib/src/main/java/com/flyjingfish/openimagelib/ImageFragment.java))
 
-(链接 [FriendsPlayerFragment](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/FriendsPlayerFragment.java))
+
 
 2，通过OpenImageConfig设置可实现全局使用
  ```java
