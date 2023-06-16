@@ -379,7 +379,7 @@ openImageAdapter.getData()
 
 ## 使用示例
 ```java
-OpenImage.with(activity).setOpenImageStyle(R.style.DefaultPhotosTheme);
+OpenImage.with(activity).setOpenImageStyle(R.style.MyAppPhotosTheme);
 ```
 ```xml
     <style name="MyAppPhotosTheme" >
