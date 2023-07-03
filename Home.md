@@ -265,7 +265,7 @@ openImageAdapter.addData(datas,UpdateViewType.NONE);  --------->  onAdd(data,Upd
 //向数据前边增加新数据
 openImageAdapter.addFrontData(datas);  ------------------------>  onAdd(data,UpdateViewType.FORWARD)
 //向数据前边增加新数据（如果你不想更新前边页面，可以使用此方法，方便在回调中返回 UpdateViewType.NONE 以此作为标记）
-openImageAdapter.addFrontData(datas,UpdateViewType.NONE);  ---->  onAdd(data,UpdateViewType.FORWARD,UpdateViewType.NONE)
+openImageAdapter.addFrontData(datas,UpdateViewType.NONE);  ---->  onAdd(data,UpdateViewType.NONE)
 //删除数据
 openImageAdapter.removeData(position);  ----------------------->  onRemove(openImageUrl)
 //替换或更新数据
