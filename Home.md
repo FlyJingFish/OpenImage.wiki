@@ -55,7 +55,7 @@ public class MyApplication extends Application {
      }
  }
 ```
-### 二，如果有需要自定义打开视频请实现VideoFragmentCreate 并继承BaseImageFragment或VideoPlayerFragment（在OpenImageFullLib包下）否则动画效果可能不够完善
+### 二，如果有需要自定义视频Fragment页面请实现VideoFragmentCreate 并继承BaseImageFragment或VideoPlayerFragment（在OpenImageFullLib包下）否则动画效果可能不够完善
  
 1、第一步做好相关页面
 
@@ -82,7 +82,7 @@ OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl
  ```java
  OpenImage.with(this).setVideoFragmentCreate(new VideoFragmentCreateImpl())
 ```
-### 三、如果有需要定制图片页面请实现ImageFragmentCreate 并继承BaseImageFragment否则动画效果可能不够完善
+### 三、如果有需要定制图片Fragment页面请实现ImageFragmentCreate 并继承BaseImageFragment否则动画效果可能不够完善
 
 1、做好相关页面，例如：
 
