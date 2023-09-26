@@ -100,7 +100,7 @@ OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl
 ```
 ### 四、如需在页面上定制更多页面元素可以通过两种方式
 
-1、调用 OpenImage 的 addMoreView ，此方法可多次调用，添加很多个View
+1、调用 OpenImage 的 addMoreView ，此方法可多次调用，添加很多个View（但不要将同一个View添加多次……）
 
 2、调用 OpenImage 的 setUpperLayerFragmentCreate 设置一个fragment，fragment 需要继承 BaseInnerFragment。例如：
 
