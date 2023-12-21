@@ -2,7 +2,7 @@
 
 # 使用说明：
 
-### 一、自定义加载大图核心类（OpenImageGlideLib（OpenImageCoilLib） 或 OpenImageFullLib不需要这个）
+### 一、自定义加载大图核心类（OpenImageGlideLib、OpenImageCoilLib 或 OpenImageFullLib不需要这步）
 
 1，您需要实现BigImageHelper接口并设置它，它是加载大图的关键（建议放在Application中设置）
 
