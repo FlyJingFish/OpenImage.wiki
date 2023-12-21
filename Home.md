@@ -2,7 +2,7 @@
 
 # 使用说明：
 
-### 一、定制加载大图核心类
+### 一、自定义加载大图核心类（OpenImageGlideLib（OpenImageCoilLib） 或 OpenImageFullLib不需要这个）
 
 1，您需要实现BigImageHelper接口并设置它，它是加载大图的关键（建议放在Application中设置）
 
@@ -11,34 +11,7 @@
  public class BigImageHelperImpl implements BigImageHelper {
     @Override
     public void loadImage(Context context, String imageUrl, OnLoadBigImageListener onLoadBigImageListener) {
-        RequestOptions requestOptions = new RequestOptions()
-                    .diskCacheStrategy(DiskCacheStrategy.ALL)
-                    .override(Target.SIZE_ORIGINAL, Target.SIZE_ORIGINAL)
-                    .format(DecodeFormat.PREFER_RGB_565);
-        Glide.with(context)
-                    .load(imageUrl).apply(requestOptions).addListener(new RequestListener<Drawable>() {
-                @Override
-                public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
-                    onLoadBigImageListener.onLoadImageFailed();
-                    return false;
-                }
-
-                @Override
-                public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
-                    onLoadBigImageListener.onLoadImageSuccess(resource);
-                    return false;
-                }
-            }).into(new CustomTarget<Drawable>() {
-                @Override
-                public void onResourceReady(@NonNull Drawable resource, @Nullable Transition<? super Drawable> transition) {
-
-                }
-
-                @Override
-                public void onLoadCleared(@Nullable Drawable placeholder) {
-
-                }
-            });
+        //加载图片
 
     }
 
