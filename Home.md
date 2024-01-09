@@ -279,6 +279,27 @@ OpenImageConfig.getInstance().setVideoFragmentCreate(new VideoFragmentCreateImpl
 
 [KuaiShouActivity](https://github.com/FlyJingFish/OpenImage/blob/master/app/src/main/java/com/flyjingfish/openimage/openImpl/KuaiShouActivity.java)
 
+```xml
+<activity
+    android:name=".xxx.XXXActivity"
+    android:configChanges="orientation|keyboardHidden|screenSize"
+    android:exported="true"
+    android:windowSoftInputMode="stateAlwaysHidden|adjustResize"
+    android:theme="@style/Theme.OpenImageTheme">
+    <meta-data
+        android:name="notch.config"
+        android:value="portrait|landscape" />
+    <meta-data
+        android:name="android.notch_support"
+        android:value="true" />
+    <meta-data
+        android:name="android.max_aspect"
+        android:value="2.2" />
+</activity>
+```
+
+AndroidManifest.xml 中配置它，如需定制主题，可继承 ```Theme.OpenImageTheme``` 再配置
+
 然后在你调用显示的地方，设置它
  ```java
  OpenImage.with(context).setOpenImageActivityCls(MyBigImageActivity.class)
